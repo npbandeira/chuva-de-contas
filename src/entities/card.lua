@@ -22,9 +22,9 @@ local function fit(card)
 end
 
 -- conta nova do nível `level`, ainda sem posição (x, y) e velocidade;
--- `ops` (opcional) limita as operações que podem sair
-function Card.new(level, kind, hp, ops)
-    local card = problems.new(level, ops)
+-- `ops` e `tables` (opcionais) limitam as operações e as tabuadas que saem
+function Card.new(level, kind, hp, ops, tables)
+    local card = problems.new(level, ops, tables)
     card.kind = kind or "normal"
     card.hp = hp or 1
     card.maxHp = card.hp
@@ -34,8 +34,8 @@ function Card.new(level, kind, hp, ops)
 end
 
 -- levou um golpe e não quebrou: "racha" e vira outra pergunta, na mesma posição
-function Card:reroll(level, ops)
-    local np = problems.new(level, ops)
+function Card:reroll(level, ops, tables)
+    local np = problems.new(level, ops, tables)
     self.text, self.answer, self.op, self.a, self.b = np.text, np.answer, np.op, np.a, np.b
     fit(self)
     self.hitFlash = 0.2

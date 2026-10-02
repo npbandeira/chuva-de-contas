@@ -6,6 +6,7 @@
 --   speedCap   nível máximo usado para a velocidade (nil = sem limite)
 --   score      multiplica os pontos
 --   ops        operações permitidas (nil = liberadas pelo nível)
+--   tables     tabuadas de x e ÷ (nil = todas, com o tamanho pelo nível)
 --   specials   quais contas especiais aparecem: armored, power, boss
 --   highlight  destaca as contas que batem com o que foi digitado
 --   keepCombo  errar (resposta que não bate com nenhuma conta) mantém o combo;
@@ -51,6 +52,7 @@ modes.DEFS = {
 
 -- opções da tela do CUSTOM
 modes.OPS = { "+", "-", "x", "/" }
+modes.TABLES = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }
 modes.LIVES = { 1, 2, 3, 5, 0 } -- 0 = infinitas
 modes.SPEEDS = {
     { label = "LENTA", speed = 0.6, spawn = 1.4 },
@@ -62,6 +64,7 @@ modes.MAX_START_LEVEL = 10
 
 modes.CUSTOM_DEFAULTS = {
     ops = { ["+"] = true, ["-"] = true, ["x"] = true, ["/"] = true },
+    tables = { true, true, true, true, true, true, true, true, true, true }, -- índice = tabuada
     lives = 3,       -- índice em modes.LIVES
     speed = 2,       -- índice em modes.SPEEDS
     startLevel = 1,
@@ -76,6 +79,12 @@ function modes.custom(settings)
     for _, op in ipairs(modes.OPS) do
         if settings.ops[op] then ops[#ops + 1] = op end
     end
+    -- todas as tabuadas ligadas = sem filtro (o nível decide o tamanho, como nos outros modos)
+    local tables = {}
+    for _, n in ipairs(modes.TABLES) do
+        if settings.tables[n] then tables[#tables + 1] = n end
+    end
+    if #tables == #modes.TABLES then tables = nil end
     local lives = modes.LIVES[settings.lives]
     local speed = modes.SPEEDS[settings.speed]
     local base = modes.DEFS.custom
@@ -85,6 +94,7 @@ function modes.custom(settings)
         startLevel = settings.startLevel,
         speed = speed.speed, spawn = speed.spawn, score = 1,
         ops = ops,
+        tables = tables,
         specials = { armored = settings.specials, power = settings.specials, boss = settings.specials },
         highlight = settings.highlight,
         keepCombo = settings.keepCombo,

@@ -35,6 +35,8 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
 - O fim de jogo mostra as contas que caíram no chão (as 5 mais recentes, sem
   repetir) com a resposta certa em destaque, para quem está aprendendo ver
   onde errou.
+- Custom: nova linha TABUADAS, com fichas de 1 a 10 para escolher quais
+  tabuadas treinar (valem para x e ÷; ex.: só a do 7 gera 7 x 4, 3 x 7, 56 ÷ 7).
 
 ### Jogo
 

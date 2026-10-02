@@ -110,7 +110,7 @@ end
 -- devolve false se não achou espaço livre no alto da tela
 function Round:spawnCard()
     local kind, hp = self:rollKind()
-    local card = Card.new(self.level, kind, hp, self.mode.ops)
+    local card = Card.new(self.level, kind, hp, self.mode.ops, self.mode.tables)
 
     -- procura um X que não sobreponha contas que acabaram de nascer
     local x
@@ -228,7 +228,7 @@ end
 
 -- golpe numa conta de várias vidas que ainda não quebrou
 function Round:damage(card, bonus)
-    card:reroll(self.level, self.mode.ops)
+    card:reroll(self.level, self.mode.ops, self.mode.tables)
     -- estilhaços: de aço quando o escudo quebra, vermelhos no chefe
     local cx, cy = card:center()
     local color = card.kind == "armored" and theme.steel or { 0.9, 0.15, 0.2 }

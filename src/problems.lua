@@ -8,7 +8,9 @@ end
 
 -- Retorna { text = "7 + 5", answer = 12 }. `allowed` (opcional) é a lista
 -- de operações que podem sair ("+", "-", "x", "/"); sem ela o nível decide.
-function problems.new(level, allowed)
+-- `tables` (opcional) são as tabuadas treinadas (ex.: { 6, 7, 8 }): x e ÷
+-- saem sempre de uma delas, com o outro número de 1 a 10.
+function problems.new(level, allowed, tables)
     local max = 10 + (level - 1) * 5 -- limite para + e -
     local maxMul = math.min(10, 5 + level) -- limite para x e ÷
 
@@ -30,10 +32,19 @@ function problems.new(level, allowed)
         if b > a then a, b = b, a end -- nunca negativo
         answer = a - b
     elseif op == "x" then
-        a, b = rand(1, maxMul), rand(1, maxMul)
+        if tables then
+            a, b = tables[rand(1, #tables)], rand(1, 10)
+            if rand(0, 1) == 1 then a, b = b, a end -- 7 x 3 ou 3 x 7
+        else
+            a, b = rand(1, maxMul), rand(1, maxMul)
+        end
         answer = a * b
     else
-        b, answer = rand(1, maxMul), rand(1, maxMul)
+        if tables then
+            b, answer = tables[rand(1, #tables)], rand(1, 10)
+        else
+            b, answer = rand(1, maxMul), rand(1, maxMul)
+        end
         a = b * answer -- divisão sempre exata
     end
 

@@ -22,9 +22,30 @@ local function onOff(v) return v and "LIGADO" or "DESLIGADO" end
 
 local function wrap(i, n) return (i - 1) % n + 1 end
 
--- cada linha: rótulo, texto do valor e como o valor muda (dir = -1 ou +1)
+-- linhas de fichas: cada ficha liga/desliga um item; pelo menos uma fica ligada
+local OPS_CHIPS = {
+    items = modes.OPS, size = 36, perLine = 4,
+    set = function(s) return s.ops end,
+    text = function(op) return OP_LABEL[op] end,
+    color = function(op) return theme.op[op] end,
+}
+local TABLE_CHIPS = {
+    items = modes.TABLES, size = 28, perLine = 5,
+    set = function(s) return s.tables end,
+    text = tostring,
+    color = function() return theme.op["x"] end,
+}
+
+-- tabuadas só valem para x e ÷: sem nenhuma das duas, a linha fica apagada
+local function tablesInUse(s)
+    return s.ops["x"] or s.ops["/"]
+end
+
+-- cada linha: rótulo, texto do valor e como o valor muda (dir = -1 ou +1),
+-- ou `chips` para uma linha de fichas
 local ROWS = {
-    { id = "ops", label = "OPERACOES" },
+    { id = "ops", label = "OPERACOES", chips = OPS_CHIPS, cursor = 1 },
+    { id = "tables", label = "TABUADAS", chips = TABLE_CHIPS, cursor = 1, enabled = tablesInUse },
     {
         id = "lives", label = "VIDAS",
         value = function(s) return modes.LIVES[s.lives] > 0 and tostring(modes.LIVES[s.lives]) or "INFINITAS" end,
@@ -59,7 +80,6 @@ local ROWS = {
 }
 
 local selected = 1
-local opCursor = 1
 local t = 0
 local lastMx, lastMy
 
@@ -67,25 +87,41 @@ local lastMx, lastMy
 local function rows()
     local W, H = layout.W, layout.H
     local w = math.min(W - 40, 600)
-    local h, gap = 46, 6
-    local top = H * 0.15
+    local baseH, gap = 42, 5
+    local y = H * 0.12
     local list = {}
     for i, row in ipairs(ROWS) do
-        local r = { row = row, x = (W - w) / 2, y = top + (i - 1) * (h + gap), w = w, h = h }
+        local h = baseH
+        local chips = row.chips
+        local lines, cgap = 1, 6
+        if chips then
+            lines = math.ceil(#chips.items / chips.perLine)
+            h = math.max(baseH, lines * chips.size + (lines - 1) * cgap + 10)
+        end
+        local r = { row = row, x = (W - w) / 2, y = y, w = w, h = h }
         local vw = 240
         local vx = r.x + r.w - vw - 10
         r.value = { x = vx, y = r.y, w = vw, h = h }
-        r.left = { x = vx, y = r.y + 8, w = 34, h = h - 16 }
-        r.right = { x = vx + vw - 34, y = r.y + 8, w = 34, h = h - 16 }
-        if row.id == "ops" then
+        r.left = { x = vx, y = r.y + 6, w = 34, h = h - 12 }
+        r.right = { x = vx + vw - 34, y = r.y + 6, w = 34, h = h - 12 }
+        if chips then
+            -- fichas centradas na área do valor, em fileiras de `perLine`
             r.chips = {}
-            local size, cgap = 36, 10
-            local total = #modes.OPS * size + (#modes.OPS - 1) * cgap
-            for j, op in ipairs(modes.OPS) do
-                r.chips[j] = { op = op, x = vx + (vw - total) / 2 + (j - 1) * (size + cgap), y = r.y + (h - size) / 2, w = size, h = size }
+            local size = chips.size
+            local lineW = chips.perLine * size + (chips.perLine - 1) * cgap
+            local top = r.y + (h - (lines * size + (lines - 1) * cgap)) / 2
+            for j, item in ipairs(chips.items) do
+                local col, line = (j - 1) % chips.perLine, math.floor((j - 1) / chips.perLine)
+                r.chips[j] = {
+                    item = item,
+                    x = vx + (vw - lineW) / 2 + col * (size + cgap),
+                    y = top + line * (size + cgap),
+                    w = size, h = size,
+                }
             end
         end
         list[i] = r
+        y = y + h + gap
     end
     return list
 end
@@ -113,20 +149,20 @@ local function changed()
     assets.play("click")
 end
 
--- liga/desliga uma operação; pelo menos uma precisa continuar ligada
-local function toggleOp(op)
-    local ops = save.custom.ops
-    if ops[op] then
+-- liga/desliga uma ficha; pelo menos uma da linha precisa continuar ligada
+local function toggleChip(row, item)
+    local set = row.chips.set(save.custom)
+    if set[item] then
         local on = 0
-        for _, o in ipairs(modes.OPS) do
-            if ops[o] then on = on + 1 end
+        for _, other in ipairs(row.chips.items) do
+            if set[other] then on = on + 1 end
         end
         if on <= 1 then
             assets.play("wrong")
             return
         end
     end
-    ops[op] = not ops[op]
+    set[item] = not set[item]
     changed()
 end
 
@@ -156,14 +192,14 @@ function custom.keypressed(key)
         selected = wrap(selected + 1, #ROWS)
     elseif key == "left" or key == "a" or key == "right" or key == "d" then
         local dir = (key == "left" or key == "a") and -1 or 1
-        if row.id == "ops" then
-            opCursor = wrap(opCursor + dir, #modes.OPS)
+        if row.chips then
+            row.cursor = wrap(row.cursor + dir, #row.chips.items)
         else
             change(row, dir)
         end
     elseif key == "return" or key == "kpenter" or key == "space" then
-        if row.id == "ops" then
-            toggleOp(modes.OPS[opCursor])
+        if row.chips then
+            toggleChip(row, row.chips.items[row.cursor])
         elseif row.id == "play" then
             start()
         else
@@ -185,11 +221,11 @@ function custom.pointerpressed(x, y)
             local row = r.row
             if row.id == "play" then
                 start()
-            elseif row.id == "ops" then
+            elseif row.chips then
                 for j, chip in ipairs(r.chips) do
-                    if ui.inside(chip, x, y, 4) then
-                        opCursor = j
-                        toggleOp(chip.op)
+                    if ui.inside(chip, x, y, 3) then
+                        row.cursor = j
+                        toggleChip(row, chip.item)
                     end
                 end
             elseif ui.inside(r.left, x, y, 6) then
@@ -210,23 +246,27 @@ local function drawArrow(r, dir, alpha)
     love.graphics.polygon("fill", cx + 6 * dir, cy, cx - 5 * dir, cy - 8, cx - 5 * dir, cy + 8)
 end
 
-local function drawOps(r, active)
-    local font = assets.fonts.hud
+local function drawChips(r, active, dim)
+    local row = r.row
+    local chips = row.chips
+    local set = chips.set(save.custom)
+    local font = chips.size >= 36 and assets.fonts.hud or assets.fonts.small
     love.graphics.setFont(font)
     for j, chip in ipairs(r.chips) do
-        local on = save.custom.ops[chip.op]
-        local c = theme.op[chip.op]
+        local on = set[chip.item]
+        local c = chips.color(chip.item)
+        local a = dim and 0.35 or 1
         if on then
-            love.graphics.setColor(c)
+            love.graphics.setColor(c[1], c[2], c[3], a)
         else
-            love.graphics.setColor(0.25, 0.25, 0.3)
+            love.graphics.setColor(0.25, 0.25, 0.3, a)
         end
-        love.graphics.rectangle("fill", chip.x, chip.y, chip.w, chip.h, 8, 8)
-        local cursor = active and j == opCursor and not config.mobile
-        love.graphics.setColor(1, 1, 1, on and 1 or 0.4)
+        love.graphics.rectangle("fill", chip.x, chip.y, chip.w, chip.h, 6, 6)
+        local cursor = active and j == row.cursor and not config.mobile
+        love.graphics.setColor(1, 1, 1, (on and 1 or 0.4) * a)
         love.graphics.setLineWidth(cursor and 4 or 2)
-        love.graphics.rectangle("line", chip.x, chip.y, chip.w, chip.h, 8, 8)
-        love.graphics.printf(OP_LABEL[chip.op], chip.x, chip.y + (chip.h - font:getHeight()) / 2 + 1, chip.w, "center")
+        love.graphics.rectangle("line", chip.x, chip.y, chip.w, chip.h, 6, 6)
+        love.graphics.printf(chips.text(chip.item), chip.x, chip.y + (chip.h - font:getHeight()) / 2 + 1, chip.w, "center")
     end
 end
 
@@ -270,13 +310,19 @@ local function drawRow(i, r)
         love.graphics.rectangle("line", r.x, r.y, r.w, r.h, 10, 10)
     end
 
+    local dim = row.enabled and not row.enabled(save.custom)
     local font = assets.fonts.hud
     love.graphics.setFont(font)
-    love.graphics.setColor(1, 1, 1, active and 1 or 0.75)
+    love.graphics.setColor(1, 1, 1, (active and 1 or 0.75) * (dim and 0.4 or 1))
     love.graphics.print(row.label, r.x + 16, r.y + (r.h - font:getHeight()) / 2)
+    if dim then
+        love.graphics.setFont(assets.fonts.small)
+        love.graphics.setColor(1, 1, 1, 0.4)
+        love.graphics.print("ligue x ou ÷", r.x + 16, r.y + r.h / 2 + 10)
+    end
 
-    if row.id == "ops" then
-        drawOps(r, active)
+    if row.chips then
+        drawChips(r, active, dim)
     else
         local alpha = active and 1 or 0.6
         drawArrow(r.left, -1, alpha)

@@ -27,8 +27,10 @@ local function copyDefaults()
     local d = modes.CUSTOM_DEFAULTS
     local ops = {}
     for k, v in pairs(d.ops) do ops[k] = v end
+    local tables = {}
+    for i, v in ipairs(d.tables) do tables[i] = v end
     return {
-        ops = ops, lives = d.lives, speed = d.speed, startLevel = d.startLevel,
+        ops = ops, tables = tables, lives = d.lives, speed = d.speed, startLevel = d.startLevel,
         specials = d.specials, highlight = d.highlight, keepCombo = d.keepCombo,
     }
 end
@@ -44,6 +46,13 @@ local function loadCustom()
     if values.ops and values.ops ~= "" then
         for _, op in ipairs(modes.OPS) do
             s.ops[op] = values.ops:find(op, 1, true) ~= nil
+        end
+    end
+    if values.tables and values.tables:find("%d") then
+        for _, n in ipairs(modes.TABLES) do s.tables[n] = false end
+        for n in values.tables:gmatch("%d+") do
+            n = tonumber(n)
+            if s.tables[n] ~= nil then s.tables[n] = true end
         end
     end
     local function index(value, max, default)
@@ -94,8 +103,13 @@ function save.saveCustom()
     for _, op in ipairs(modes.OPS) do
         if s.ops[op] then ops = ops .. op end
     end
+    local tables = {}
+    for _, n in ipairs(modes.TABLES) do
+        if s.tables[n] then tables[#tables + 1] = n end
+    end
     local lines = {
         "ops=" .. ops,
+        "tables=" .. table.concat(tables, ","),
         "lives=" .. s.lives,
         "speed=" .. s.speed,
         "startLevel=" .. s.startLevel,
