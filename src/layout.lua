@@ -75,15 +75,16 @@ function layout.footerButton()
     return { x = (layout.W - w) / 2, y = layout.H - 62, w = w, h = h }
 end
 
--- botões da tela de pausa, de cima para baixo
-function layout.pauseButtons()
+-- botões da tela de pausa, de cima para baixo. Sem vidas (ZEN) a partida
+-- só acaba por aqui, então o MENU vira ENCERRAR, que mostra o resultado
+function layout.pauseButtons(infinite)
     local W, H = layout.W, layout.H
     local w, h, gap = 260, 56, 16
     local top = H * 0.44
     local labels = {
         { id = "resume", label = "CONTINUAR", key = "ENTER" },
         { id = "restart", label = "REINICIAR", key = "R" },
-        { id = "menu", label = "MENU", key = "M" },
+        infinite and { id = "finish", label = "ENCERRAR", key = "E" } or { id = "menu", label = "MENU", key = "M" },
     }
     for i, b in ipairs(labels) do
         b.x, b.y, b.w, b.h = (W - w) / 2, top + (i - 1) * (h + gap), w, h

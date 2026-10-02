@@ -15,6 +15,7 @@ local BUTTON_COLORS = {
     resume = { 0.3, 0.8, 0.4 },
     restart = { 0.25, 0.55, 0.95 },
     menu = { 0.95, 0.55, 0.2 },
+    finish = { 0.95, 0.55, 0.2 },
 }
 
 local round
@@ -55,6 +56,13 @@ local ACTIONS = {
             statemanager.switch("menu")
         end)
     end,
+    -- só sem vidas: termina a partida e mostra o resultado ("FIM DO TREINO")
+    finish = function()
+        transition.to(function()
+            local newRecord = save.submitScore(round.mode.id, round.score)
+            statemanager.switch("gameover", round, newRecord)
+        end)
+    end,
 }
 
 function pause.keypressed(key)
@@ -62,13 +70,15 @@ function pause.keypressed(key)
         ACTIONS.resume()
     elseif key == "r" then
         ACTIONS.restart()
-    elseif key == "m" then
+    elseif key == "m" and not round.infinite then
         ACTIONS.menu()
+    elseif key == "e" and round.infinite then
+        ACTIONS.finish()
     end
 end
 
 function pause.pointerpressed(x, y)
-    for _, b in ipairs(layout.pauseButtons()) do
+    for _, b in ipairs(layout.pauseButtons(round.infinite)) do
         if ui.inside(b, x, y) then
             ACTIONS[b.id]()
             return
@@ -90,7 +100,7 @@ function pause.draw()
     ui.printCentered("Acertos: " .. round.hits, assets.fonts.hud, ty + 56, { 1, 1, 1, 0.8 * k })
 
     local font = assets.fonts.big
-    for i, b in ipairs(layout.pauseButtons()) do
+    for i, b in ipairs(layout.pauseButtons(round.infinite)) do
         local bk = math.max(0, math.min(1, (t - 0.1 - i * 0.07) / 0.3))
         if bk > 0 then
             local hover = ui.hovered(b)

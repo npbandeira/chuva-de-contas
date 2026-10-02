@@ -26,6 +26,10 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
 - Errar a resposta (digitar algo que não bate com nenhuma conta) zera o combo
   em todos os modos; no Zen a caixa treme de leve. Só o Custom pode manter o
   combo, com a opção "MANTER COMBO" (desligada por padrão).
+- Zen (e Custom com vidas infinitas): na pausa, o MENU vira ENCERRAR, que mostra
+  o resultado na tela "FIM DO TREINO" e conta o recorde.
+- A tela de fim de jogo ganhou o botão MENU (tecla M) para voltar ao menu
+  sem precisar jogar de novo.
 
 ### Jogo
 

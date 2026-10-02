@@ -27,7 +27,7 @@ modes.DEFS = {
     },
     zen = {
         id = "zen", name = "ZEN",
-        desc = { "Sem vidas e sem pressa:", "só pratique. Sai pela pausa." },
+        desc = { "Sem vidas e sem pressa:", "só pratique. Encerre na pausa." },
         color = { 0.25, 0.7, 0.8 },
         lives = nil, startLevel = 1, speed = 0.6, spawn = 1.4, speedCap = 3, score = 1,
         specials = { armored = true, power = true, boss = false },
