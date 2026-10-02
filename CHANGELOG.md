@@ -32,6 +32,9 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
   sem precisar jogar de novo.
 - Botão de som no canto do menu e da pausa (tecla S), com 3 estados: música e
   efeitos, só efeitos e sem som. A escolha fica salva.
+- O fim de jogo mostra as contas que caíram no chão (as 5 mais recentes, sem
+  repetir) com a resposta certa em destaque, para quem está aprendendo ver
+  onde errou.
 
 ### Jogo
 

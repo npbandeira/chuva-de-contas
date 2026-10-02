@@ -38,6 +38,7 @@ function Round.new(mode)
         lives = mode.lives or 0,
         maxLives = mode.lives or 0,
         falling = {},
+        missed = {},     -- contas que caíram no chão, na ordem (resumo do fim de jogo)
         effects = {},
         fx = FX.new(),
         spells = {},
@@ -57,6 +58,21 @@ function Round.new(mode)
         hitPulse = 0,    -- "pulo" do contador de acertos ao fundo
         heartLost = 0,   -- animação do coração que acabou de quebrar
     }, Round)
+end
+
+-- até `max` contas que caíram, das mais recentes para as mais antigas e sem
+-- repetir; devolve também quantas contas diferentes caíram no total
+function Round:missedSummary(max)
+    local list, seen, unique = {}, {}, 0
+    for i = #self.missed, 1, -1 do
+        local m = self.missed[i]
+        if not seen[m.text] then
+            seen[m.text] = true
+            unique = unique + 1
+            if #list < max then list[#list + 1] = m end
+        end
+    end
+    return list, unique
 end
 
 function Round:isOver()
@@ -289,6 +305,7 @@ function Round:submitAnswer()
 end
 
 function Round:loseLife(card)
+    table.insert(self.missed, { text = card.text, answer = card.answer })
     self.combo = 0
     self:addEffect(card.x + card.w / 2, layout.GROUND_Y - 20, card.text .. " = " .. card.answer, RED)
     self.fx:groundHit(card.x + card.w / 2, layout.GROUND_Y, theme.op[card.op] or RED)
