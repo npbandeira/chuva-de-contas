@@ -67,6 +67,8 @@ Como abrir cada um:
 **PC:** digite os números no teclado; a conta estoura assim que a resposta
 bate, sem precisar de Enter (ele continua funcionando para confirmar na hora).
 Esc ou P pausa a partida; na tela inicial, C abre os créditos e Esc sai.
+No menu e na pausa, S (ou o botão de alto-falante no canto) alterna entre música e
+efeitos, só efeitos e sem som.
 **Celular:** use o teclado numérico na tela; o botão `||` no canto pausa e o botão
 Voltar do Android funciona como o Esc.
 

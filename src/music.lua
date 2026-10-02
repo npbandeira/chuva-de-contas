@@ -90,12 +90,22 @@ local function build()
     return love.audio.newSource(data, "static")
 end
 
+local NORMAL_VOLUME = 0.3
+local DUCK_VOLUME = 0.08 -- na pausa
+
+local volume = NORMAL_VOLUME
+local muted = false -- botão de som em "só efeitos" ou "sem som"
+
+local function apply()
+    if music.source then music.source:setVolume(muted and 0 or volume) end
+end
+
 function music.play()
     if music.source then return end
     music.source = build()
     music.source:setLooping(true)
-    music.source:setVolume(0.3)
     music.source:play()
+    apply()
 end
 
 function music.stop()
@@ -104,11 +114,17 @@ end
 
 -- abaixa a música enquanto o jogo está pausado
 function music.duck(on)
-    music.setVolume(on and 0.08 or 0.3)
+    music.setVolume(on and DUCK_VOLUME or NORMAL_VOLUME)
 end
 
 function music.setVolume(v)
-    if music.source then music.source:setVolume(v) end
+    volume = v
+    apply()
+end
+
+function music.setMuted(on)
+    muted = on
+    apply()
 end
 
 return music

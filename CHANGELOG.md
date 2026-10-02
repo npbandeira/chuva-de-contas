@@ -30,6 +30,8 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
   o resultado na tela "FIM DO TREINO" e conta o recorde.
 - A tela de fim de jogo ganhou o botão MENU (tecla M) para voltar ao menu
   sem precisar jogar de novo.
+- Botão de som no canto do menu e da pausa (tecla S), com 3 estados: música e
+  efeitos, só efeitos e sem som. A escolha fica salva.
 
 ### Jogo
 

@@ -5,6 +5,7 @@ local config = require("src.config")
 local layout = require("src.layout")
 local music = require("src.music")
 local save = require("src.save")
+local soundbutton = require("src.soundbutton")
 local statemanager = require("src.statemanager")
 local transition = require("src.transition")
 local ui = require("src.ui")
@@ -34,6 +35,7 @@ end
 
 function pause.update(dt)
     t = t + dt
+    soundbutton.update(dt)
 end
 
 -- sem vidas (ZEN) a partida só acaba saindo por aqui: é quando o recorde conta
@@ -70,6 +72,8 @@ function pause.keypressed(key)
         ACTIONS.resume()
     elseif key == "r" then
         ACTIONS.restart()
+    elseif key == "s" then
+        soundbutton.cycle()
     elseif key == "m" and not round.infinite then
         ACTIONS.menu()
     elseif key == "e" and round.infinite then
@@ -78,6 +82,7 @@ function pause.keypressed(key)
 end
 
 function pause.pointerpressed(x, y)
+    if soundbutton.pointerpressed(x, y) then return end
     for _, b in ipairs(layout.pauseButtons(round.infinite)) do
         if ui.inside(b, x, y) then
             ACTIONS[b.id]()
@@ -132,6 +137,7 @@ function pause.draw()
             end
         end
     end
+    soundbutton.draw()
 end
 
 return pause

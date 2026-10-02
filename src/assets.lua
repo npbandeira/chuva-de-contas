@@ -105,7 +105,10 @@ function assets.load()
     }
 end
 
+assets.muted = false -- botão de som em "sem som"
+
 function assets.play(name)
+    if assets.muted then return end
     local s = assets.sounds[name]
     if s then
         s:stop()

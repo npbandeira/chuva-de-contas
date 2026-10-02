@@ -5,6 +5,7 @@ local config = require("src.config")
 local demo = require("src.demo")
 local layout = require("src.layout")
 local save = require("src.save")
+local soundbutton = require("src.soundbutton")
 local statemanager = require("src.statemanager")
 local theme = require("src.theme")
 local transition = require("src.transition")
@@ -24,6 +25,7 @@ end
 
 function menu.update(dt)
     demo.update(dt)
+    soundbutton.update(dt)
 end
 
 local function startGame()
@@ -41,6 +43,8 @@ function menu.keypressed(key)
         startGame()
     elseif key == "c" then
         openCredits()
+    elseif key == "s" then
+        soundbutton.cycle()
     elseif key == "escape" and not config.web then
         -- "escape" também é o botão Voltar do Android
         love.event.quit()
@@ -48,6 +52,7 @@ function menu.keypressed(key)
 end
 
 function menu.pointerpressed(x, y)
+    if soundbutton.pointerpressed(x, y) then return end
     if ui.inside(layout.footerButton(), x, y) then
         openCredits()
     else
@@ -217,6 +222,7 @@ function menu.draw()
     drawRecord(H * 0.81)
 
     ui.drawFooterButton("CREDITOS", "C", intro(2.1, 0.5))
+    soundbutton.draw()
 
     love.graphics.setFont(assets.fonts.small)
     love.graphics.setColor(1, 1, 1, 0.5)

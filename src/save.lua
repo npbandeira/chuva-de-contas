@@ -5,9 +5,11 @@ local modes = require("src.modes")
 local save = {}
 
 local CUSTOM_FILE = "custom.txt"
+local SOUND_FILE = "som.txt"
 
 save.records = {}
 save.custom = nil
+save.sound = 1 -- 1 = música e efeitos, 2 = só efeitos, 3 = sem som
 
 -- o clássico mantém o arquivo antigo, para não perder recordes já feitos
 local function recordFile(id)
@@ -64,6 +66,12 @@ function save.load()
         end
     end
     save.custom = loadCustom()
+    local sound = tonumber(read(SOUND_FILE))
+    save.sound = (sound == 1 or sound == 2 or sound == 3) and sound or 1
+end
+
+function save.saveSound()
+    love.filesystem.write(SOUND_FILE, tostring(save.sound))
 end
 
 -- recorde do modo; nil para modos que não guardam recorde

@@ -12,6 +12,7 @@ layout.view = { scale = 1, ox = 0, oy = 0 }
 layout.box = {}  -- caixa de resposta
 layout.keys = {} -- teclado numérico na tela (só no celular)
 layout.pauseIcon = { x = 12, y = 6, w = 32, h = 32 } -- botão de pausa no HUD
+layout.soundButton = { x = 12, y = 6, w = 32, h = 32 } -- botão de som no menu e na pausa
 
 function layout.update()
     local view, box, keys = layout.view, layout.box, layout.keys
