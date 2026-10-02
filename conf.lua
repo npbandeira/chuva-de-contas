@@ -3,7 +3,10 @@ local config = require("src.config")
 
 function love.conf(t)
     t.identity = "chuva_de_contas" -- pasta do save (recorde)
-    t.version = "11.5"
+    -- 11.4, não 11.5: a versão web roda no love.js 11.4.1, que mostra um
+    -- aviso de compatibilidade para jogos marcados como 11.5; o LÖVE 11.5
+    -- (PC e Android) aceita 11.4 sem aviso
+    t.version = "11.4"
     t.window.title = "Chuva de Contas"
     t.window.vsync = 1
 
