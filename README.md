@@ -74,10 +74,10 @@ Voltar do Android funciona como o Esc.
 
 | Modo | Como é |
 |------|--------|
-| **Clássico** | 3 vidas; a cada nível as contas caem mais rápido. |
+| **Clássico** | 3 vidas; a cada nível as contas caem mais rápido. Errar só limpa a caixa; o combo continua. |
 | **Zen** | Sem vidas e sem chefe, contas lentas: conta no chão só mostra a resposta e quebra o combo. A partida acaba saindo pela pausa, e o recorde conta nessa hora. |
-| **Insane** | 1 vida, todas as operações desde o início com números maiores, contas bem mais rápidas e frequentes. Pontos em dobro. |
-| **Custom** | Você escolhe operações, vidas (1, 2, 3, 5 ou infinitas), velocidade, nível inicial, contas especiais e se as contas que batem com o que foi digitado ficam destacadas. As escolhas ficam salvas; esse modo não guarda recorde. |
+| **Insane** | 1 vida, todas as operações desde o início com números maiores, contas bem mais rápidas e frequentes. Pontos em dobro, e errar zera o combo. |
+| **Custom** | Você escolhe operações, vidas (1, 2, 3, 5 ou infinitas), velocidade, nível inicial, contas especiais, se as contas que batem com o que foi digitado ficam destacadas e se errar zera o combo. As escolhas ficam salvas; esse modo não guarda recorde. |
 
 Cada modo (menos o Custom) tem o próprio recorde.
 

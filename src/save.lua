@@ -27,7 +27,7 @@ local function copyDefaults()
     for k, v in pairs(d.ops) do ops[k] = v end
     return {
         ops = ops, lives = d.lives, speed = d.speed, startLevel = d.startLevel,
-        specials = d.specials, highlight = d.highlight,
+        specials = d.specials, highlight = d.highlight, wrongBreaksCombo = d.wrongBreaksCombo,
     }
 end
 
@@ -53,6 +53,7 @@ local function loadCustom()
     s.startLevel = index(values.startLevel, modes.MAX_START_LEVEL, s.startLevel)
     if values.specials then s.specials = values.specials == "1" end
     if values.highlight then s.highlight = values.highlight == "1" end
+    if values.wrongCombo then s.wrongBreaksCombo = values.wrongCombo == "1" end
     return s
 end
 
@@ -92,6 +93,7 @@ function save.saveCustom()
         "startLevel=" .. s.startLevel,
         "specials=" .. (s.specials and "1" or "0"),
         "highlight=" .. (s.highlight and "1" or "0"),
+        "wrongCombo=" .. (s.wrongBreaksCombo and "1" or "0"),
     }
     love.filesystem.write(CUSTOM_FILE, table.concat(lines, "\n") .. "\n")
 end

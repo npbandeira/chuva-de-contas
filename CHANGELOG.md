@@ -23,6 +23,10 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
   recorde do modo jogado.
 - A divisão agora aparece como `÷` (antes `:`), o símbolo que as crianças
   conhecem dos primeiros anos da escola.
+- Errar a resposta (digitar algo que não bate com nenhuma conta) agora depende
+  do modo: no Clássico e no Zen só limpa a caixa e mantém o combo (no Zen a
+  caixa treme de leve); no Insane zera o combo. No Custom é a opção
+  "ERRO ZERA COMBO" (desligada por padrão).
 
 ### Jogo
 

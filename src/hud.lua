@@ -93,7 +93,8 @@ end
 
 local function drawInputBox(round)
     local box = layout.box
-    local offset = round.shake > 0 and math.sin(round.shake * 60) * 8 or 0
+    local strength = round.mode.gentle and 3 or 8 -- no ZEN o erro treme de leve
+    local offset = round.shake > 0 and math.sin(round.shake * 60) * strength or 0
     local x, y = box.x + offset, box.y
 
     -- "pop" da caixa ao acertar

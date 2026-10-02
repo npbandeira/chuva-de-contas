@@ -50,6 +50,11 @@ local ROWS = {
         value = function(s) return onOff(s.highlight) end,
         change = function(s) s.highlight = not s.highlight end,
     },
+    {
+        id = "wrongBreaksCombo", label = "ERRO ZERA COMBO",
+        value = function(s) return s.wrongBreaksCombo and "SIM" or "NAO" end,
+        change = function(s) s.wrongBreaksCombo = not s.wrongBreaksCombo end,
+    },
     { id = "play", label = "JOGAR" },
 }
 
@@ -62,7 +67,7 @@ local lastMx, lastMy
 local function rows()
     local W, H = layout.W, layout.H
     local w = math.min(W - 40, 600)
-    local h, gap = 50, 8
+    local h, gap = 46, 6
     local top = H * 0.15
     local list = {}
     for i, row in ipairs(ROWS) do
