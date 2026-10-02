@@ -3,7 +3,7 @@
 local config = {}
 
 -- versão mostrada no menu; os scripts de build leem esta linha
-config.VERSION = "1.0.1"
+config.VERSION = "1.1.0"
 
 local function hasArg(name)
     for _, a in pairs(arg or {}) do

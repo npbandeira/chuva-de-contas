@@ -8,6 +8,8 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
 
 ## [Não lançado]
 
+## [1.1.0] - 2026-10-02
+
 ### Modos de jogo
 
 - O JOGAR do menu abre a escolha de modo, e cada modo tem o próprio recorde:
