@@ -238,10 +238,10 @@ function Round:submitAnswer()
         end
     end
 
-    -- errou: a caixa treme e limpa; o combo só zera nos modos que pedem isso
+    -- errou: a caixa treme e limpa e o combo zera (o CUSTOM pode manter)
     if not best then
         self.shake = 0.35
-        if self.mode.wrongBreaksCombo then self.combo = 0 end
+        if not self.mode.keepCombo then self.combo = 0 end
         assets.play("wrong")
         return
     end

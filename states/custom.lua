@@ -51,9 +51,9 @@ local ROWS = {
         change = function(s) s.highlight = not s.highlight end,
     },
     {
-        id = "wrongBreaksCombo", label = "ERRO ZERA COMBO",
-        value = function(s) return s.wrongBreaksCombo and "SIM" or "NAO" end,
-        change = function(s) s.wrongBreaksCombo = not s.wrongBreaksCombo end,
+        id = "keepCombo", label = "MANTER COMBO",
+        value = function(s) return s.keepCombo and "SIM" or "NAO" end,
+        change = function(s) s.keepCombo = not s.keepCombo end,
     },
     { id = "play", label = "JOGAR" },
 }

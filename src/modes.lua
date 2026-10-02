@@ -8,7 +8,8 @@
 --   ops        operações permitidas (nil = liberadas pelo nível)
 --   specials   quais contas especiais aparecem: armored, power, boss
 --   highlight  destaca as contas que batem com o que foi digitado
---   wrongBreaksCombo  errar (resposta que não bate com nenhuma conta) zera o combo
+--   keepCombo  errar (resposta que não bate com nenhuma conta) mantém o combo;
+--              só o CUSTOM pode ligar, em todos os outros modos o combo zera
 --   gentle     erros com tremida mais suave (ZEN)
 --   record     se o modo guarda recorde
 local modes = {}
@@ -22,7 +23,6 @@ modes.DEFS = {
         color = { 0.3, 0.75, 0.4 },
         lives = 3, startLevel = 1, speed = 1, spawn = 1, score = 1,
         specials = { armored = true, power = true, boss = true },
-        wrongBreaksCombo = false,
         record = true,
     },
     zen = {
@@ -31,7 +31,7 @@ modes.DEFS = {
         color = { 0.25, 0.7, 0.8 },
         lives = nil, startLevel = 1, speed = 0.6, spawn = 1.4, speedCap = 3, score = 1,
         specials = { armored = true, power = true, boss = false },
-        wrongBreaksCombo = false, gentle = true,
+        gentle = true,
         record = true,
     },
     insane = {
@@ -40,7 +40,6 @@ modes.DEFS = {
         color = { 0.9, 0.2, 0.3 },
         lives = 1, startLevel = 3, speed = 1.6, spawn = 0.6, score = 2,
         specials = { armored = true, power = true, boss = true },
-        wrongBreaksCombo = true,
         record = true,
     },
     custom = {
@@ -68,7 +67,7 @@ modes.CUSTOM_DEFAULTS = {
     startLevel = 1,
     specials = true,
     highlight = false,
-    wrongBreaksCombo = false,
+    keepCombo = false,
 }
 
 -- regras do CUSTOM a partir das escolhas salvas
@@ -88,7 +87,7 @@ function modes.custom(settings)
         ops = ops,
         specials = { armored = settings.specials, power = settings.specials, boss = settings.specials },
         highlight = settings.highlight,
-        wrongBreaksCombo = settings.wrongBreaksCombo,
+        keepCombo = settings.keepCombo,
         record = false,
     }
 end
