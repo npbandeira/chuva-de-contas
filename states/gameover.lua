@@ -47,13 +47,19 @@ function gameover.draw()
 
     local H = layout.H
     ui.overlay(0.7)
-    ui.printCentered("FIM DE JOGO", assets.fonts.title, H * 0.25, { 1, 0.35, 0.35 })
+    local mode = round.mode
+    local c = mode.color
+    ui.printCentered("FIM DE JOGO", assets.fonts.title, H * 0.22, { 1, 0.35, 0.35 })
+    ui.printCentered("MODO " .. mode.name, assets.fonts.hud, H * 0.315, { c[1] * 0.5 + 0.5, c[2] * 0.5 + 0.5, c[3] * 0.5 + 0.5 })
     ui.printCentered("Pontos: " .. round.score, assets.fonts.big, H * 0.4)
     ui.printCentered("Acertos: " .. round.hits, assets.fonts.hud, H * 0.48)
+    local record = save.record(mode.id)
     if newRecord then
         ui.printCentered("NOVO RECORDE!", assets.fonts.big, H * 0.565, { 1, 0.85, 0.2 })
+    elseif record then
+        ui.printCentered("Recorde: " .. record, assets.fonts.hud, H * 0.575)
     else
-        ui.printCentered("Recorde: " .. save.highscore, assets.fonts.hud, H * 0.575)
+        ui.printCentered("O modo custom não guarda recorde", assets.fonts.small, H * 0.58, { 1, 1, 1, 0.7 })
     end
     if delay <= 0 and love.timer.getTime() % 1 < 0.7 then
         ui.printCentered(RESTART_HINT, assets.fonts.hud, H * 0.717)

@@ -8,6 +8,22 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
 
 ## [Não lançado]
 
+### Modos de jogo
+
+- O JOGAR do menu abre a escolha de modo, e cada modo tem o próprio recorde:
+  - **Clássico**: o jogo de antes.
+  - **Zen**: sem vidas, sem chefe e com contas lentas. A partida acaba saindo
+    pela pausa.
+  - **Insane**: 1 vida, todas as operações desde o início com números maiores,
+    contas bem mais rápidas e frequentes. Pontos em dobro.
+  - **Custom**: o jogador escolhe operações, vidas, velocidade, nível inicial,
+    contas especiais e o destaque das contas que batem com o que foi digitado.
+    As escolhas ficam salvas; esse modo não guarda recorde.
+- Na partida, uma etiqueta no alto mostra o modo, e o fim de jogo mostra o
+  recorde do modo jogado.
+- A divisão agora aparece como `÷` (antes `:`), o símbolo que as crianças
+  conhecem dos primeiros anos da escola.
+
 ### Jogo
 
 - A resposta vai sozinha: a conta estoura assim que o número digitado bate,
@@ -20,6 +36,20 @@ A versão do jogo fica em `config.VERSION`, no `src/config.lua`.
 - Celular: o teclado na tela agora tem só os dígitos, no estilo de celular
   (0 no meio da última fileira), sem OK e sem apagar.
 - PC: a dica ao lado da caixa some depois do primeiro acerto.
+
+### Visual
+
+- Feitiço com rastro brilhante e faíscas; a conta acertada fica congelada e
+  piscando branco até ele chegar.
+- Explosão nova: clarão, onda de choque, faíscas e pedaços da conta girando.
+  O chefe e o poder explodem maior. A tela dá uma tremidinha a cada acerto.
+- Mago animado: respira parado, a varinha cintila, e ao lançar aparecem um
+  círculo mágico nos pés, uma aura e um brilho na ponta da varinha.
+- Os pontos ("+10") entram com um "pop" e a caixa de resposta pula ao acertar.
+- Aviso "NIVEL N!" ao subir de nível.
+- Ao perder vida o coração incha, treme e estoura em pedacinhos, e sobe
+  poeira onde a conta bateu no chão.
+- A demonstração do menu usa os mesmos efeitos.
 
 ### Alterado
 

@@ -40,18 +40,54 @@ local function drawPauseIcon()
     love.graphics.rectangle("fill", r.x + r.w / 2 + 3, r.y + (r.h - bh) / 2, bw, bh, 2, 2)
 end
 
+-- nome do modo no alto, no centro (o clássico não precisa de etiqueta)
+local function drawModeTag(round)
+    local mode = round.mode
+    if mode.id == "classic" then return end
+    local font = assets.fonts.small
+    local w, h = font:getWidth(mode.name) + 24, 22
+    local x, y = (layout.W - w) / 2, 12
+    local c = mode.color
+    love.graphics.setColor(0, 0, 0, 0.35)
+    love.graphics.rectangle("fill", x, y, w, h, h / 2, h / 2)
+    love.graphics.setColor(c[1], c[2], c[3])
+    love.graphics.setLineWidth(2)
+    love.graphics.rectangle("line", x, y, w, h, h / 2, h / 2)
+    love.graphics.setFont(font)
+    love.graphics.printf(mode.name, x, y + (h - font:getHeight()) / 2, w, "center")
+end
+
 local function drawLives(round)
-    local W = layout.W
+    if round.infinite then
+        love.graphics.setFont(assets.fonts.small)
+        love.graphics.setColor(0.15, 0.25, 0.4, 0.6)
+        love.graphics.printf("VIDAS INFINITAS", 0, 18, layout.W - 16, "right")
+        return
+    end
     for i = 1, round.maxLives do
         local img = i <= round.lives and assets.heart or assets.heartBroken
-        local x = W - 16 - (round.maxLives - i + 1) * 36
+        local x, y = layout.heartPos(i, round.maxLives)
+
+        -- o coração que acabou de quebrar incha, treme e volta ao tamanho
+        local scale, wobble = 1, 0
+        if i == round.lives + 1 and round.heartLost > 0 then
+            local k = round.heartLost / 0.6
+            scale = 1 + 0.6 * k
+            wobble = math.sin(round.heartLost * 50) * 0.35 * k
+        end
+
+        love.graphics.push()
+        love.graphics.translate(x + 16, y + 16)
+        love.graphics.rotate(wobble)
+        love.graphics.scale(scale)
         if img then
             love.graphics.setColor(1, 1, 1)
-            love.graphics.draw(img, x, 3)
+            love.graphics.draw(img, -16, -16)
         else
             love.graphics.setColor(i <= round.lives and { 0.9, 0.2, 0.3 } or { 0.4, 0.4, 0.4 })
-            love.graphics.circle("fill", x + 16, 22, 12)
+            love.graphics.circle("fill", 0, 3, 12)
         end
+        love.graphics.pop()
     end
 end
 
@@ -59,6 +95,13 @@ local function drawInputBox(round)
     local box = layout.box
     local offset = round.shake > 0 and math.sin(round.shake * 60) * 8 or 0
     local x, y = box.x + offset, box.y
+
+    -- "pop" da caixa ao acertar
+    local pop = 1 + round.okFlash * 0.35
+    love.graphics.push()
+    love.graphics.translate(box.x + box.w / 2, box.y + box.h / 2)
+    love.graphics.scale(pop)
+    love.graphics.translate(-(box.x + box.w / 2), -(box.y + box.h / 2))
 
     love.graphics.setColor(0, 0, 0, 0.3)
     love.graphics.rectangle("fill", x + 4, y + 4, box.w, box.h, 8, 8)
@@ -91,6 +134,7 @@ local function drawInputBox(round)
     love.graphics.setFont(font)
     love.graphics.setColor(0.2, 0.2, 0.3)
     love.graphics.printf(round.input .. cursor, x, y + (box.h - font:getHeight()) / 2, box.w, "center")
+    love.graphics.pop()
 
     -- combo fica ao lado da caixa, onde o olhar já está ao responder;
     -- enquanto não há combo, o PC mostra a dica de como jogar no lugar
@@ -163,6 +207,7 @@ end
 -- opts.pauseIcon: mostra o botão de pausa; opts.input: caixa e teclado
 function hud.draw(round, opts)
     if opts.pauseIcon then drawPauseIcon() end
+    drawModeTag(round)
     drawLives(round)
     if opts.input then
         drawInputBox(round)

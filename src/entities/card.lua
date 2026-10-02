@@ -21,9 +21,10 @@ local function fit(card)
     card.h = (font:getHeight() + 22) * mul
 end
 
--- conta nova do nível `level`, ainda sem posição (x, y) e velocidade
-function Card.new(level, kind, hp)
-    local card = problems.new(level)
+-- conta nova do nível `level`, ainda sem posição (x, y) e velocidade;
+-- `ops` (opcional) limita as operações que podem sair
+function Card.new(level, kind, hp, ops)
+    local card = problems.new(level, ops)
     card.kind = kind or "normal"
     card.hp = hp or 1
     card.maxHp = card.hp
@@ -33,8 +34,8 @@ function Card.new(level, kind, hp)
 end
 
 -- levou um golpe e não quebrou: "racha" e vira outra pergunta, na mesma posição
-function Card:reroll(level)
-    local np = problems.new(level)
+function Card:reroll(level, ops)
+    local np = problems.new(level, ops)
     self.text, self.answer, self.op, self.a, self.b = np.text, np.answer, np.op, np.a, np.b
     fit(self)
     self.hitFlash = 0.2
@@ -135,7 +136,9 @@ function Card:drawHorns()
     end
 end
 
-function Card:draw()
+-- `target` (só no modo com "destacar contas"): "exact" quando o que foi
+-- digitado já é a resposta desta conta, "prefix" quando ainda pode virar ela
+function Card:draw(target)
     local GROUND_Y = layout.GROUND_Y
     local now = love.timer.getTime()
     local c = theme.op[self.op]
@@ -218,6 +221,16 @@ function Card:draw()
         love.graphics.pop()
     end
 
+    if target then
+        -- moldura amarela pulsando: mostra em qual conta o jogador está mirando
+        local exact = target == "exact"
+        local pulse = (math.sin(now * 12) + 1) * 0.5
+        local m = exact and 9 or 7
+        love.graphics.setColor(1, 0.95, 0.35, exact and (0.75 + pulse * 0.25) or 0.55)
+        love.graphics.setLineWidth(exact and 4 or 2)
+        drawShape("line", shape, self.x - m, self.y - m, self.w + m * 2, self.h + m * 2)
+    end
+
     local font = assets.fonts.problem
     local textY = self.y + (self.h - font:getHeight()) / 2
     love.graphics.setFont(font)
@@ -225,6 +238,12 @@ function Card:draw()
     love.graphics.printf(self.text, self.x + 2, textY + 2, self.w, "center")
     love.graphics.setColor(1, 1, 1)
     love.graphics.printf(self.text, self.x, textY, self.w, "center")
+
+    -- acertada, esperando o feitiço chegar: pisca branco
+    if self.dying then
+        love.graphics.setColor(1, 1, 1, 0.45 + 0.35 * math.sin(now * 50))
+        drawShape("fill", shape, self.x, self.y, self.w, self.h)
+    end
 end
 
 return Card

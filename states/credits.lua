@@ -125,7 +125,7 @@ local function drawItem(i, item, y, a, now)
     elseif kind == "small" then
         ui.printCentered(item[2], assets.fonts.small, y + 4, { 1, 1, 1, 0.6 * a })
     elseif kind == "chips" then
-        local ops = { { "+", "+" }, { "-", "-" }, { "x", "x" }, { ":", "/" } }
+        local ops = { { "+", "+" }, { "-", "-" }, { "x", "x" }, { "÷", "/" } }
         local size, gap = 40, 14
         local total = #ops * size + (#ops - 1) * gap
         local font = assets.fonts.hud

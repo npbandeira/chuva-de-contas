@@ -10,7 +10,7 @@ local theme = require("src.theme")
 local transition = require("src.transition")
 local ui = require("src.ui")
 
-local STATES = { "menu", "credits", "play", "pause", "gameover" }
+local STATES = { "menu", "credits", "modes", "custom", "play", "pause", "gameover" }
 
 function love.load()
     math.randomseed(os.time())

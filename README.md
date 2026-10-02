@@ -41,12 +41,12 @@ Como abrir cada um:
 
 ## Como jogar
 
-- Contas (`+`, `-`, `x`, `:`) caem em queda livre pela tela.
+- Contas (`+`, `-`, `x`, `÷`) caem em queda livre pela tela.
 - Digite a resposta para destruir a conta correspondente antes que ela
   chegue ao chão.
 - Cada conta perdida custa uma vida; o jogo acaba com 3 vidas perdidas.
 - A cada 10 acertos o nível sobe: as contas ficam maiores e caem mais rápido, e
-  novas operações são liberadas (nível 1: `+`/`-`; nível 2: `x`; nível 3+: `:`).
+  novas operações são liberadas (nível 1: `+`/`-`; nível 2: `x`; nível 3+: `÷`).
 - Acertos em sequência formam um **combo**: cada acerto vale mais pontos que o
   anterior, e a cada 5 acertos seguidos rola uma comemoração (efeito na tela,
   tremida e som) que fica mais intensa conforme o combo cresce.
@@ -70,6 +70,17 @@ Esc ou P pausa a partida; na tela inicial, C abre os créditos e Esc sai.
 **Celular:** use o teclado numérico na tela; o botão `||` no canto pausa e o botão
 Voltar do Android funciona como o Esc.
 
+### Modos de jogo
+
+| Modo | Como é |
+|------|--------|
+| **Clássico** | 3 vidas; a cada nível as contas caem mais rápido. |
+| **Zen** | Sem vidas e sem chefe, contas lentas: conta no chão só mostra a resposta e quebra o combo. A partida acaba saindo pela pausa, e o recorde conta nessa hora. |
+| **Insane** | 1 vida, todas as operações desde o início com números maiores, contas bem mais rápidas e frequentes. Pontos em dobro. |
+| **Custom** | Você escolhe operações, vidas (1, 2, 3, 5 ou infinitas), velocidade, nível inicial, contas especiais e se as contas que batem com o que foi digitado ficam destacadas. As escolhas ficam salvas; esse modo não guarda recorde. |
+
+Cada modo (menos o Custom) tem o próprio recorde.
+
 ## Executando
 
 Requer o [LÖVE](https://love2d.org/) instalado (`love` no PATH).
@@ -91,12 +102,16 @@ main.lua            Ponto de entrada: carrega tudo e repassa os callbacks do LÖ
 conf.lua            Janela e módulos do LÖVE (lê plataforma e versão de src/config.lua)
 states/             Telas do jogo; cada uma tem enter/exit/update/draw/entrada
   menu.lua          Tela inicial com título animado, JOGAR e recorde
+  modes.lua         Escolha do modo de jogo
+  custom.lua        Ajustes do modo Custom
   credits.lua       Créditos rolando
   play.lua          Partida em andamento e contagem "3, 2, 1" ao voltar da pausa
   pause.lua         Pausa: continuar, reiniciar ou ir ao menu
   gameover.lua      Fim de jogo e "jogar de novo"
 src/
   config.lua        Versão do jogo e plataforma (celular, navegador)
+  modes.lua         Regras de cada modo de jogo (vidas, velocidade, operações...)
+  fx.lua            Efeitos visuais: explosões, clarões, ondas de choque
   statemanager.lua  Troca de telas e repasse dos callbacks
   round.lua         Regras da partida: pontos, nível, vidas, combo, contas em queda
   hud.lua           Interface da partida: vidas, caixa de resposta, teclado na tela
@@ -113,7 +128,7 @@ src/
   assets.lua        Carrega imagens, fontes e sons (com fallback sintetizado)
   music.lua         Trilha chiptune gerada por código, em loop
   theme.lua         Paleta de cores do tema arcade/neon
-  save.lua          Recorde salvo em disco
+  save.lua          Recorde de cada modo e ajustes do Custom, salvos em disco
 assets/             Fontes, imagens e sons de terceiros (créditos em assets/CREDITS.txt)
   fonts/  images/  sounds/  licenses/
 android/            Script e recursos para gerar o APK Android

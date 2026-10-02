@@ -4,6 +4,7 @@ local assets = require("src.assets")
 local config = require("src.config")
 local layout = require("src.layout")
 local music = require("src.music")
+local save = require("src.save")
 local statemanager = require("src.statemanager")
 local transition = require("src.transition")
 local ui = require("src.ui")
@@ -34,11 +35,26 @@ function pause.update(dt)
     t = t + dt
 end
 
+-- sem vidas (ZEN) a partida só acaba saindo por aqui: é quando o recorde conta
+local function leaveRound()
+    if round.infinite then save.submitScore(round.mode.id, round.score) end
+end
+
 -- trocas de tela passam pela transição: a mudança acontece com a tela coberta
 local ACTIONS = {
     resume = function() statemanager.switch("play", { resume = true }) end,
-    restart = function() transition.to(function() statemanager.switch("play") end) end,
-    menu = function() transition.to(function() statemanager.switch("menu") end) end,
+    restart = function()
+        transition.to(function()
+            leaveRound()
+            statemanager.switch("play")
+        end)
+    end,
+    menu = function()
+        transition.to(function()
+            leaveRound()
+            statemanager.switch("menu")
+        end)
+    end,
 }
 
 function pause.keypressed(key)

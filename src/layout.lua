@@ -91,6 +91,11 @@ function layout.pauseButtons()
     return labels
 end
 
+-- canto superior esquerdo do i-ésimo coração de vida no HUD (32x32)
+function layout.heartPos(i, maxLives)
+    return layout.W - 16 - (maxLives - i + 1) * 36, 3
+end
+
 function layout.toVirtual(x, y)
     local view = layout.view
     return (x - view.ox) / view.scale, (y - view.oy) / view.scale

@@ -2,6 +2,7 @@
 -- pausa, faz a contagem "3, 2, 1" ao voltar da pausa e termina o jogo.
 local assets = require("src.assets")
 local layout = require("src.layout")
+local modes = require("src.modes")
 local save = require("src.save")
 local statemanager = require("src.statemanager")
 local transition = require("src.transition")
@@ -14,16 +15,19 @@ local RESUME_TIME = 3    -- contagem regressiva ao sair da pausa
 local GAMEOVER_HOLD = 0.6 -- segura a tela na conta que caiu antes de cobrir
 local KEY_PRESS_TIME = 0.12
 
+local mode = modes.DEFS.classic -- último modo escolhido (reiniciar repete ele)
 local round
 local resumeTimer = 0 -- > 0: contagem rolando, jogo congelado para o jogador se situar
 
--- opts.resume: voltando da pausa (mantém a rodada); senão começa uma nova
+-- opts.resume: voltando da pausa (mantém a rodada); senão começa uma nova,
+-- no modo opts.mode ou repetindo o último
 function play.enter(_, opts)
     if opts and opts.resume then
         resumeTimer = RESUME_TIME
         assets.play("click")
     else
-        round = Round.new()
+        if opts and opts.mode then mode = opts.mode end
+        round = Round.new(mode)
         resumeTimer = 0
     end
 end
@@ -61,7 +65,7 @@ function play.update(dt)
 
     round:update(dt)
     if round:isOver() then
-        local newRecord = save.submitScore(round.score)
+        local newRecord = save.submitScore(mode.id, round.score)
         transition.to(function()
             statemanager.switch("gameover", round, newRecord)
         end, GAMEOVER_HOLD)

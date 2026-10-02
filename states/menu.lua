@@ -14,9 +14,12 @@ local menu = {}
 
 local START_HINT = config.mobile and "toque na tela" or "ENTER ou ESPACO"
 
--- voltando dos créditos a cena continua de onde estava, sem repetir a entrada
+-- voltando dos créditos ou da escolha de modo a cena continua de onde
+-- estava, sem repetir a entrada
+local KEEP_SCENE = { credits = true, modes = true, custom = true }
+
 function menu.enter(previous)
-    if previous ~= "credits" then demo.reset() end
+    if not KEEP_SCENE[previous] then demo.reset() end
 end
 
 function menu.update(dt)
@@ -24,7 +27,8 @@ function menu.update(dt)
 end
 
 local function startGame()
-    transition.to(function() statemanager.switch("play") end)
+    transition.to(function() statemanager.switch("modes") end)
+    assets.play("click")
 end
 
 local function openCredits()
@@ -83,7 +87,7 @@ end
 
 -- os quatro sinais em "fichas" coloridas que entram pulando e flutuam
 local function drawOperatorChips(cy)
-    local ops = { { "+", "+" }, { "-", "-" }, { "x", "x" }, { ":", "/" } }
+    local ops = { { "+", "+" }, { "-", "-" }, { "x", "x" }, { "÷", "/" } }
     local size, gap = 46, 18
     local total = #ops * size + (#ops - 1) * gap
     local font = assets.fonts.big
@@ -163,7 +167,8 @@ local function drawRecord(cy)
     if k <= 0 then return end
     local W = layout.W
     local font = assets.fonts.hud
-    local text = save.highscore > 0 and ("RECORDE  " .. save.highscore) or "SEM RECORDE AINDA"
+    local best = save.record("classic")
+    local text = best > 0 and ("RECORDE  " .. best) or "SEM RECORDE AINDA"
     local w = font:getWidth(text) + 64
     local h = 36
     local y = cy + (1 - k) * 20
