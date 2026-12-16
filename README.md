@@ -17,12 +17,12 @@ arquivos estão no itch.io e na
 
 | Plataforma | Arquivo |
 |---|---|
-| Windows | [`chuva-de-contas-v1.0.1-windows.zip`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.0.1/chuva-de-contas-v1.0.1-windows.zip) |
-| macOS (Intel e Apple Silicon) | [`chuva-de-contas-v1.0.1-macos.zip`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.0.1/chuva-de-contas-v1.0.1-macos.zip) |
-| Linux (x86_64) | [`chuva-de-contas-v1.0.1-linux.AppImage`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.0.1/chuva-de-contas-v1.0.1-linux.AppImage) |
-| Android 4.1+ | [`chuva-de-contas-v1.0.1-android.apk`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.0.1/chuva-de-contas-v1.0.1-android.apk) |
-| Navegador (HTML5) | [`chuva-de-contas-v1.0.1-web.zip`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.0.1/chuva-de-contas-v1.0.1-web.zip) |
-| Qualquer um com LÖVE 11.5 | [`chuva-de-contas-v1.0.1.love`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.0.1/chuva-de-contas-v1.0.1.love) |
+| Windows | [`chuva-de-contas-v1.1.0-windows.zip`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.1.0/chuva-de-contas-v1.1.0-windows.zip) |
+| macOS (Intel e Apple Silicon) | [`chuva-de-contas-v1.1.0-macos.zip`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.1.0/chuva-de-contas-v1.1.0-macos.zip) |
+| Linux (x86_64) | [`chuva-de-contas-v1.1.0-linux.AppImage`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.1.0/chuva-de-contas-v1.1.0-linux.AppImage) |
+| Android 4.1+ | [`chuva-de-contas-v1.1.0-android.apk`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.1.0/chuva-de-contas-v1.1.0-android.apk) |
+| Navegador (HTML5) | [`chuva-de-contas-v1.1.0-web.zip`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.1.0/chuva-de-contas-v1.1.0-web.zip) |
+| Qualquer um com LÖVE 11.5 | [`chuva-de-contas-v1.1.0.love`](https://github.com/npbandeira/chuva-de-contas/releases/download/v1.1.0/chuva-de-contas-v1.1.0.love) |
 
 Como abrir cada um:
 
@@ -33,11 +33,11 @@ Como abrir cada um:
   vá em *Ajustes do Sistema > Privacidade e Segurança* > *Abrir Mesmo Assim*.
   Se aparecer "o app está danificado", rode
   `xattr -cr "/Applications/Chuva de Contas.app"`.
-- **Linux:** `chmod +x chuva-de-contas-v1.0.1-linux.AppImage` e execute. Se não
+- **Linux:** `chmod +x chuva-de-contas-v1.1.0-linux.AppImage` e execute. Se não
   abrir, instale o FUSE 2 (no Ubuntu: `sudo apt install libfuse2`).
 - **Android:** abra o `.apk` no celular e permita instalar apps de fontes
   desconhecidas, se o Android pedir.
-- **`.love`:** `love chuva-de-contas-v1.0.1.love`
+- **`.love`:** `love chuva-de-contas-v1.1.0.love`
 
 ## Como jogar
 
